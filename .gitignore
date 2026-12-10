@@ -1,0 +1,10 @@
+# Model weights, engine builds and run outputs are never committed by default.
+models/
+build/
+runs/
+results/
+*.gguf
+*.part
+__pycache__/
+*.pyc
+.venv/

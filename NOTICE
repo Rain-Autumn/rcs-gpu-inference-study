@@ -1,0 +1,28 @@
+RCS GPU inference study
+Copyright 2026 Raiju Cloud System (RCS)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes code adapted from the RCS Universal AI Benchmark
+(https://github.com/Rain-Autumn/rcs-universal-ai-benchmark-public, commit
+847a2ae50f121096a7f6d1739455fad0de9671d9, Apache License 2.0, Raiju Cloud System):
+
+- rcsgpu/offload.py   adapted from rcsbench/accel.py (device-list and loader-log parsing,
+                      host/device buffer classification); Vulkan-only selection and the
+                      per-device / KV-cache checks were added.
+- rcsgpu/analyze.py   parse_bench_json and classify follow rcsbench/inference.py.
+- rcsgpu/envinfo.py   identifier redaction follows the approach of rcsbench/privacy.py
+                      (simplified re-implementation).
+- configs/pilot-vulkan-qwen2.5-0.5b-q4km.toml
+                      model URL, revision, size and SHA-256 taken from
+                      examples/probe-manifest.qwen2.5-q4_k_m.json, re-verified against the
+                      Hugging Face API on 2026-12-10; llama.cpp commit taken from
+                      rcsbench/engine_setup.py (VALIDATED_RELEASE), re-verified on GitHub.
+
+Modified files carry a header stating the origin and the changes. The automatic model
+selection of the RCS Universal AI Benchmark (adaptive plan, catalog) is NOT reused.
+
+llama.cpp (https://github.com/ggml-org/llama.cpp, MIT License) is downloaded and built by
+scripts/setup_llamacpp.sh; it is not redistributed in this repository.
+Qwen2.5-0.5B-Instruct-GGUF (Apache-2.0) is downloaded by scripts/fetch_model.sh; model
+weights are not redistributed in this repository.

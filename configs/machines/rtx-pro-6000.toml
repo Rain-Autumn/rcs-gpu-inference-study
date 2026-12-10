@@ -1,0 +1,17 @@
+# Machine profile - GPU fixed by the study (do not replace).
+schema = "rcs-gpu-study.machine/0.1"
+machine_id = "rtx-pro-6000"
+gpu_model = "NVIDIA RTX PRO 6000"
+vendor = "NVIDIA"
+# Matched against the Vulkan device description printed by `llama-bench --list-devices`
+# (expected with the NVIDIA proprietary driver: "NVIDIA RTX PRO 6000 Blackwell ..."). To confirm in the pilot.
+expected_vulkan_device_regex = "RTX PRO 6000"
+# vulkan_device = "Vulkan0"   # set only if several devices match
+expected_vulkan_driver = "NVIDIA proprietary (driverName NVIDIA)"
+
+[host]   # filled in by the operator before the pilot; host differences are documented in protocol.md
+cpu = "TO-FILL"
+ram = "TO-FILL"
+pcie_slot = "TO-FILL (generation x width of the GPU slot)"
+os = "TO-FILL (Linux distribution and kernel)"
+notes = ""

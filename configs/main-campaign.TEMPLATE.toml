@@ -1,0 +1,34 @@
+# TEMPLATE - main campaign. Refused by scripts/run_bench.py while protocol_status != "validated".
+# Models, quantizations and parameters are TO BE VALIDATED after the pilot (protocol.md, section 9).
+schema = "rcs-gpu-study.config/0.1"
+config_id = "main-TO-BE-DEFINED"
+campaign = "main"
+protocol_status = "draft"
+
+[engine]
+repo = "https://github.com/ggml-org/llama.cpp.git"
+tag = "v1.1.0"
+commit = "171527522610996f5f0acf12334e185156ca8f44"   # to be confirmed (or re-pinned) after the pilot
+backend = "vulkan"
+llama_bench = "build/llama.cpp-vulkan/bin/llama-bench"
+
+[model]
+id = "TO-BE-DEFINED"
+file = "models/TO-BE-DEFINED.gguf"
+url = "https://huggingface.co/TO-BE-DEFINED"
+size_bytes = 0
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+license = "TO-BE-DEFINED"
+
+[bench]
+n_prompt = 512
+n_gen = 128
+repetitions = 5
+batch_size = 2048
+ubatch_size = 512
+threads = 8
+n_gpu_layers = 999
+flash_attn = "off"   # llama-bench default is "auto", which may differ per device: fixed explicitly
+cache_type_k = "f16"
+cache_type_v = "f16"
+timeout_s = 1800

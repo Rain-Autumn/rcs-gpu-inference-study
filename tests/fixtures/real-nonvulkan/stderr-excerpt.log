@@ -1,0 +1,13 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+load_tensors: offloaded 25/25 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =    89.26 MiB
+load_tensors:        CUDA0 model buffer size =   373.73 MiB
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =     6.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   304.27 MiB
+sched_reserve:  CUDA_Host compute buffer size =     7.52 MiB
+llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+llama_kv_cache:      CUDA0 KV buffer size =     3.00 MiB
+sched_reserve:      CUDA0 compute buffer size =    76.00 MiB
+sched_reserve:  CUDA_Host compute buffer size =     1.82 MiB

@@ -1,0 +1,16 @@
+# Machine profile - GPU fixed by the study (do not replace).
+schema = "rcs-gpu-study.machine/0.1"
+machine_id = "radeon-pro-w7900"
+gpu_model = "AMD Radeon PRO W7900"
+vendor = "AMD"
+# Expected with Mesa RADV: "AMD Radeon PRO W7900 (RADV NAVI31)". To confirm in the pilot.
+expected_vulkan_device_regex = "Radeon PRO W7900"
+# vulkan_device = "Vulkan0"
+expected_vulkan_driver = "Mesa RADV (driverName radv); AMDVLK is not used"
+
+[host]
+cpu = "TO-FILL"
+ram = "TO-FILL"
+pcie_slot = "TO-FILL"
+os = "TO-FILL"
+notes = ""

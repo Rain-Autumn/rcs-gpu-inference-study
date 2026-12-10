@@ -1,0 +1,18 @@
+# Machine profile - GPU fixed by the study (do not replace).
+schema = "rcs-gpu-study.machine/0.1"
+machine_id = "arc-pro-b70"
+gpu_model = "Intel Arc Pro B70"
+vendor = "Intel"
+# Expected with Mesa ANV: "Intel(R) Arc(tm) Pro B70 Graphics (BMG G31)". NOT verified: an older Mesa
+# may print a generic name ("Intel(R) Graphics (BMG G31)"). If so, do not loosen the regex silently:
+# record the observed name, check the PCI device ID, and change this file in a reviewed commit.
+expected_vulkan_device_regex = "Arc.{0,8}Pro B70"
+# vulkan_device = "Vulkan0"
+expected_vulkan_driver = "Mesa ANV (driverName Intel open-source Mesa driver), xe kernel driver"
+
+[host]
+cpu = "TO-FILL"
+ram = "TO-FILL"
+pcie_slot = "TO-FILL"
+os = "TO-FILL"
+notes = ""

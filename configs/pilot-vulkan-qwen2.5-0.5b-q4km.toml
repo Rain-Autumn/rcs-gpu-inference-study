@@ -1,0 +1,37 @@
+# Pilot trial (short) - NOT the main campaign. Same file on the three machines.
+# Models and parameters of the main campaign are still to be validated (protocol.md, draft).
+schema = "rcs-gpu-study.config/0.1"
+config_id = "pilot-vulkan-qwen2.5-0.5b-q4km"
+campaign = "pilot"
+protocol_status = "draft"
+
+[engine]
+repo = "https://github.com/ggml-org/llama.cpp.git"
+tag = "v1.1.0"                                         # informational; the commit is authoritative
+commit = "171527522610996f5f0acf12334e185156ca8f44"    # verified: tag v1.1.0 -> this commit (GitHub API, 2026-12-10)
+backend = "vulkan"                                     # only value accepted by this MVP
+llama_bench = "build/llama.cpp-vulkan/bin/llama-bench" # relative to the repository root
+
+[model]
+id = "qwen2.5-0.5b-instruct-q4_k_m"
+file = "models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+size_bytes = 491400032
+sha256 = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"  # Hugging Face LFS oid, pinned revision
+license = "apache-2.0"
+
+[bench]
+# Common to the three machines. Passed to llama-bench as:
+# -p n_prompt -n n_gen -r repetitions -b batch_size -ub ubatch_size -t threads -ngl n_gpu_layers -fa flash_attn
+#   -ctk cache_type_k -ctv cache_type_v -dev <VulkanN> -o json -v
+n_prompt = 512
+n_gen = 128
+repetitions = 5
+batch_size = 2048
+ubatch_size = 512
+threads = 8
+n_gpu_layers = 999
+flash_attn = "off"   # llama-bench default is "auto", which may differ per device: fixed explicitly
+cache_type_k = "f16"
+cache_type_v = "f16"   # "all layers"; full offload is checked in the logs, not assumed
+timeout_s = 900
